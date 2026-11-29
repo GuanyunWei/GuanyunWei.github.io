@@ -1,7 +1,7 @@
-# weiguanyun.github.io
+# guanyunwei.github.io
 
 个人主页源码：纯 HTML / CSS，没有构建步骤，改完推送即可上线。
-访问地址：<https://weiguanyun.github.io>
+访问地址：<https://guanyunwei.github.io>
 
 ```
 .
@@ -63,9 +63,9 @@ GitHub Pages 大约 1 分钟后自动重新发布。强制刷新（`Cmd + Shift 
 1. 仓库 **Settings → Pages**。
 2. **Source** 选 **Deploy from a branch**。
 3. **Branch** 选 `main`，目录 `/ (root)`，保存。
-4. 等 1–3 分钟，`https://weiguanyun.github.io` 生效。
+4. 等 1–3 分钟，`https://guanyunwei.github.io` 生效。
 
-> 仓库名必须是 `weiguanyun.github.io`（精确等于 `<用户名>.github.io`），且为 **Public**，
+> 仓库名必须是 `guanyunwei.github.io`（精确等于 `<用户名>.github.io`），且为 **Public**，
 > 否则地址不会生效。
 
 ## 常见问题
