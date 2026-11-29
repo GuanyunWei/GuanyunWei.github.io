@@ -1,0 +1,276 @@
+/* =========================================================
+   Wei Guanyun — personal homepage
+   改配色 / 字体 / 间距，只要改下面 :root 里的变量。
+   ========================================================= */
+
+:root {
+  --bg:        #fbfaf7;
+  --surface:   #ffffff;
+  --text:      #1b1b19;
+  --muted:     #5f5e58;
+  --line:      #e6e3da;
+  --accent:    #0f6b5c;
+  --accent-ink:#ffffff;
+  --soft:      #eef4f1;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+                "Songti SC", "Source Han Serif SC", serif;
+  --font-sans:  -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+  --maxw: 44rem;
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #101211;
+    --surface:   #171a18;
+    --text:      #e9e7e1;
+    --muted:     #a0a59f;
+    --line:      #262b28;
+    --accent:    #7fd4c0;
+    --accent-ink:#0b1a16;
+    --soft:      #1b2422;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.72 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 10px 16px;
+  background: var(--text);
+  color: var(--bg);
+  z-index: 10;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+/* ---------- 版心 ---------- */
+
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 84px 24px 48px;
+}
+
+/* ---------- 顶部名片 ---------- */
+
+.hero { padding-bottom: 8px; }
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 7vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.role {
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.role .sep { margin: 0 0.55em; }
+
+.lede {
+  margin: 26px 0 0;
+  max-width: 34em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 2.6vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 26px;
+  font-size: 0.95rem;
+}
+
+.links a {
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+.links a:hover {
+  text-decoration: none;
+  border-bottom-color: currentColor;
+}
+
+/* ---------- 章节 ---------- */
+
+section { margin-top: 68px; }
+
+h2 {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin-top: 12px;
+  background: var(--accent);
+  opacity: 0.55;
+  border-radius: 2px;
+}
+
+section p {
+  margin: 0 0 14px;
+  color: var(--text);
+}
+
+section p:last-child { margin-bottom: 0; }
+
+.section-note {
+  margin: -6px 0 20px !important;
+  color: var(--muted) !important;
+  font-size: 0.95rem;
+}
+
+/* ---------- 卡片 ---------- */
+
+.cards {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.card {
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.card p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0 !important;
+}
+
+.tags span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 联系 ---------- */
+
+.contact-line { margin-top: 20px !important; }
+
+.cta {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.cta:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+/* ---------- 页脚 ---------- */
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 84px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 窄屏 ---------- */
+
+@media (max-width: 560px) {
+  .container { padding: 56px 20px 40px; }
+  section { margin-top: 54px; }
+  .card { padding: 20px; }
+}
+
+/* ---------- 打印 ---------- */
+
+@media print {
+  body { background: #fff; color: #000; }
+  .skip-link, .cta { display: none; }
+  section { margin-top: 28px; page-break-inside: avoid; }
+  .card { border-color: #ccc; }
+  a { color: #000; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+}

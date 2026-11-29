@@ -1,230 +1,127 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>你的名字 · 个人主页</title>
-  <meta name="description" content="你的名字的个人主页：关于我、项目作品与联系方式。">
+  <title>Wei Guanyun · Bioinformatics</title>
+  <meta name="description" content="Wei Guanyun — associate professor working on bioinformatics, high-throughput data mining and analysis, and deep learning for biological data.">
+  <meta name="author" content="Wei Guanyun">
+  <link rel="canonical" href="https://weiguanyun.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <style>
-    /* ===== 配色：改这里就能换主题 ===== */
-    :root {
-      --bg: #f5f6f8;
-      --card: #ffffff;
-      --text: #15181e;
-      --muted: #5d6573;
-      --line: #e5e7eb;
-      --accent: #3b5bdb;
-      --accent-2: #7048e8;
-      --soft: #eef1fd;
-      --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 10px 30px rgba(16, 24, 40, .06);
-      --radius: 18px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e1014;
-        --card: #161920;
-        --text: #e7e9ee;
-        --muted: #98a2b3;
-        --line: #242a34;
-        --accent: #93a5ff;
-        --accent-2: #b39dff;
-        --soft: #1a2030;
-        --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 30px rgba(0, 0, 0, .35);
-      }
-    }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-            "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  <!-- 社交分享预览（可选）：换成自己的图片后取消注释 -->
+  <!-- <meta property="og:image" content="https://weiguanyun.github.io/preview.png"> -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Wei Guanyun · Bioinformatics">
+  <meta property="og:description" content="Associate professor working on bioinformatics, high-throughput data mining, and deep learning.">
+  <meta property="og:url" content="https://weiguanyun.github.io/">
+  <meta name="twitter:card" content="summary">
 
-    .wrap { max-width: 800px; margin: 0 auto; padding: 72px 22px 40px; }
-
-    /* ===== 顶部 ===== */
-    .hero { text-align: center; }
-    .avatar {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 20px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      font-size: 2rem;
-      font-weight: 600;
-      box-shadow: 0 10px 30px rgba(59, 91, 219, .28);
-      user-select: none;
-    }
-    /* 换成自己的头像：删掉上面的文字，在 .avatar 里放
-       <img src="avatar.jpg" alt="头像">  并给 img 加 border-radius:50%;width:100%;height:100%;object-fit:cover; */
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 2.6rem);
-      line-height: 1.2;
-      letter-spacing: -.02em;
-    }
-    .tagline { margin: 10px auto 0; max-width: 30em; color: var(--muted); }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 26px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 18px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--card);
-      color: var(--text);
-      font-size: .95rem;
-      transition: transform .15s ease, box-shadow .15s ease;
-    }
-    .btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow); }
-    .btn-primary {
-      border-color: transparent;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      font-weight: 600;
-    }
-
-    /* ===== 内容区 ===== */
-    section { margin-top: 56px; }
-    h2 {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 14px;
-      font-size: 1.15rem;
-      letter-spacing: .02em;
-    }
-    h2::before {
-      content: "";
-      width: 4px;
-      height: 18px;
-      border-radius: 2px;
-      background: linear-gradient(var(--accent), var(--accent-2));
-    }
-    section > p { margin: 0 0 12px; color: var(--muted); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
-    }
-    .card {
-      display: flex;
-      flex-direction: column;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--card);
-      transition: transform .15s ease, box-shadow .15s ease;
-    }
-    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
-    .card p { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-    .tags span {
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--soft);
-      color: var(--accent);
-      font-size: .75rem;
-    }
-    .more { margin-top: auto; font-size: .9rem; font-weight: 600; }
-
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 64px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .85rem;
-    }
-
-    @media (max-width: 560px) {
-      .wrap { padding-top: 48px; }
-      section { margin-top: 44px; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="wrap">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main" class="container">
+
+    <!-- ===== 顶部名片 ===== -->
     <header class="hero">
-      <div class="avatar" aria-hidden="true">你</div>
-      <h1>你的名字</h1>
-      <p class="tagline">写代码，也写点有趣的东西。</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/yourname">GitHub</a>
-        <a class="btn" href="mailto:you@example.com">Email</a>
-      </div>
+      <h1>Wei Guanyun</h1>
+      <p class="role">Associate Professor<span class="sep" aria-hidden="true">·</span>Bioinformatics</p>
+      <p class="lede">
+        I study large, messy biological measurements — and try to turn them into
+        questions that can actually be answered.
+      </p>
+      <nav class="links" aria-label="Contact links">
+        <a href="mailto:weiguanyun@gmail.com">Email</a>
+        <a href="https://github.com/weiguanyun" rel="me">GitHub</a>
+        <!-- <a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a> -->
+        <!-- <a href="https://orcid.org/0000-0000-0000-0000">ORCID</a> -->
+      </nav>
     </header>
 
-    <section id="about">
-      <h2>关于我</h2>
+    <!-- ===== 关于我 ===== -->
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
       <p>
-        我是一名……（在这里写两三句自我介绍：你在做什么、擅长什么、最近在学什么）。
-        比起罗列技能，更建议写一个具体的故事或你关心的问题。
+        I am a university teacher, a doctor, and an associate professor. My work sits at
+        the intersection of medicine and computing: bioinformatics, high-throughput
+        data mining and analysis, and the use of deep learning to make sense of
+        biological and clinical data.
       </p>
       <p>
-        这个主页是用纯 HTML / CSS 写的，托管在 GitHub Pages 上。
-        没有构建步骤，改完推送就会自动上线。
+        Most of what I enjoy is the middle of that process — the part where a
+        high-dimensional table slowly becomes a hypothesis, and the hypothesis
+        eventually becomes something a biologist or a clinician can use. I also
+        teach, because explaining a method is the fastest way to find out whether
+        I actually understand it.
       </p>
     </section>
 
-    <section id="projects">
-      <h2>项目</h2>
-      <div class="grid">
+    <!-- ===== 研究方向 ===== -->
+    <section id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Research</h2>
+      <p class="section-note">Three threads that run through most of my work.</p>
+
+      <div class="cards">
         <article class="card">
-          <h3>项目名称一</h3>
-          <p>一句话说明这个项目解决了什么问题，或者它有趣在哪里。</p>
-          <p class="tags"><span>HTML</span><span>CSS</span></p>
-          <a class="more" href="#">查看项目 →</a>
+          <h3>High-throughput data mining</h3>
+          <p>
+            Sequencing, expression and other omics measurements arrive large, noisy
+            and heterogeneous. I build analysis pipelines that keep the reasoning
+            reproducible — from raw reads to a result someone can check.
+          </p>
+          <p class="tags"><span>Transcriptomics</span><span>Pipelines</span><span>Statistics</span></p>
         </article>
+
         <article class="card">
-          <h3>项目名称二</h3>
-          <p>也可以放你写的文章、做过的设计、参加过的比赛。</p>
-          <p class="tags"><span>Python</span><span>开源</span></p>
-          <a class="more" href="#">查看项目 →</a>
+          <h3>Deep learning for biology</h3>
+          <p>
+            Biological data breaks the assumptions most models are built on: few
+            samples, many features, heavy noise, strong structure. I work on learning
+            representations that respect that structure instead of fighting it.
+          </p>
+          <p class="tags"><span>Representation learning</span><span>Omics</span><span>Interpretability</span></p>
         </article>
+
         <article class="card">
-          <h3>项目名称三</h3>
-          <p>项目还不多也没关系，先放最想被人看到的那一个。</p>
-          <p class="tags"><span>Side Project</span></p>
-          <a class="more" href="#">查看项目 →</a>
+          <h3>From model to clinic</h3>
+          <p>
+            A model is only useful if it survives contact with real data and real
+            people. I care about validation, about what a prediction means, and about
+            the gap between a good benchmark and a good decision.
+          </p>
+          <p class="tags"><span>Validation</span><span>Biomedical data</span></p>
         </article>
       </div>
     </section>
 
-    <section id="contact">
-      <h2>联系我</h2>
-      <p>有想法、想合作，或者只是想打个招呼，都欢迎发邮件给我。</p>
-      <a class="btn btn-primary" href="mailto:you@example.com">you@example.com</a>
+    <!-- ===== 教学 ===== -->
+    <section id="teaching" aria-labelledby="teaching-h">
+      <h2 id="teaching-h">Teaching</h2>
+      <p>
+        I teach bioinformatics and computational methods to students who come from
+        biology, medicine and computer science — often in the same room. My goal is
+        that they leave able to read a paper's methods section critically, not just
+        run someone else's script.
+      </p>
+    </section>
+
+    <!-- ===== 联系 ===== -->
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p>
+        Happy to talk about research, collaboration, or a student project.
+        Email is the reliable way to reach me.
+      </p>
+      <p class="contact-line">
+        <a class="cta" href="mailto:weiguanyun@gmail.com">weiguanyun@gmail.com</a>
+      </p>
     </section>
 
     <footer>
-      <span>© <span id="year">2026</span> 你的名字</span>
-      <span>Hosted on GitHub Pages</span>
+      <span>© <span id="year">2026</span> Wei Guanyun</span>
+      <span>Plain&nbsp;HTML · Hosted on GitHub&nbsp;Pages</span>
     </footer>
   </main>
 
