@@ -113,6 +113,12 @@ a:hover { text-decoration: underline; }
 
 .role .sep { margin: 0 0.55em; }
 
+.affiliation {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
 .lede {
   margin: 26px 0 0;
   max-width: 34em;
